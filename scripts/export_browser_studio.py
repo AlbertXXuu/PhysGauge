@@ -120,6 +120,14 @@ def mount_shared_header(html: str) -> str:
             '<button class="ax-glass-nav-item" type="button" data-ax-header-compact '
             'data-view="learned" aria-current="false">',
         ),
+        (
+            '<button class="text-button" type="button" data-view="learned"><span class="link-label">Open learned-model study</span><span class="link-arrow" aria-hidden="true">↓</span></button>',
+            '<button class="text-button ax-glass-nav-item" type="button" data-view="learned"><span class="ax-glass-nav-label"><span class="link-label">Open learned-model study</span><span class="link-arrow" aria-hidden="true">↓</span></span></button>',
+        ),
+        (
+            '<summary>Technical protocol identifier</summary>',
+            '<summary class="ax-glass-nav-item"><span class="ax-glass-nav-label">Technical protocol identifier</span></summary>',
+        ),
     )
     for before, after in replacements:
         html = replace_once(html, before, after)
