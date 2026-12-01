@@ -18,6 +18,7 @@ from .experiment import SuiteConfig, run_suite
 LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 DEFAULT_PORT = 7871
 ASSET_SHA256 = {
+    "assets/alvenx-glass-controls.css": "b35fbb866ea1d9a3c32bf8be10361fc3d054d564dab908c4326169cc1b08c282",
     "assets/brand/alvenx-wordmark.svg": "6cc422fb2ed289bee723f1c6e6d19baec63c18d988616eb5b90d8332a30b7b1e",
     "assets/brand/alvenx-monogram.svg": "45367ec933c2ed8565cdf9e683fd4b856057d375435b46c62acb4fbb2cbeef16",
     "assets/fonts/InstrumentSans-wdth-wght.woff2": "aa72922aafcc0dc18f36ec1d805b0212057dabe8b9d5b8b57f67035aea1b826d",
@@ -179,7 +180,7 @@ def run_smoke_calibration(*, cases: int = 4, seed: int = 7) -> dict[str, Any]:
 
 
 INDEX_HTML = """<!doctype html>
-<html lang="en">
+<html lang="en" class="ax-glass-system">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -188,25 +189,26 @@ INDEX_HTML = """<!doctype html>
   <title>PhysGauge · AlvenX</title>
   <link rel="icon" href="/assets/monogram.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/assets/alvenx-glass-controls.css">
   <script src="/studio.js" defer></script>
 </head>
 <body>
   <div class="page-frame">
-    <header class="site-header liquid-surface">
+    <header class="site-header liquid-surface ax-product-header ax-glass-chrome">
       <button class="brand-link" type="button" data-alvenx-home aria-label="AlvenX — Back to top">
-        <img src="/assets/wordmark.svg" alt="AlvenX">
+        <img class="ax-product-header__wordmark" src="/assets/wordmark.svg" alt="AlvenX">
       </button>
       <nav aria-label="Evidence views" role="tablist">
-        <button class="nav-button active" id="calibration-tab" type="button" role="tab"
+        <button class="nav-button active ax-glass-nav-item" id="calibration-tab" type="button" role="tab"
           aria-controls="calibration-view" aria-selected="true" data-view="calibration">Calibration</button>
-        <button class="nav-button" id="learned-tab" type="button" role="tab"
+        <button class="nav-button ax-glass-nav-item" id="learned-tab" type="button" role="tab"
           aria-controls="learned-view" aria-selected="false" data-view="learned">Learned-model study</button>
       </nav>
       <details class="view-menu" data-view-menu>
-        <summary aria-label="Choose evidence view">Views <span aria-hidden="true">⌄</span></summary>
-        <div class="view-menu__panel" aria-label="Evidence views">
-          <button type="button" data-view="calibration" aria-current="true">Calibration</button>
-          <button type="button" data-view="learned" aria-current="false">Learned-model study</button>
+        <summary class="ax-glass-nav-item" aria-label="Choose evidence view">Views <span aria-hidden="true">⌄</span></summary>
+        <div class="view-menu__panel ax-glass-menu" aria-label="Evidence views">
+          <button class="ax-glass-nav-item" type="button" data-view="calibration" aria-current="true"><span class="ax-glass-nav-label">Calibration</span></button>
+          <button class="ax-glass-nav-item" type="button" data-view="learned" aria-current="false"><span class="ax-glass-nav-label">Learned-model study</span></button>
         </div>
       </details>
       <span class="local-badge"><i aria-hidden="true"></i>Studio v1.1.2 · Calibration evidence v1.0.0</span>
@@ -221,7 +223,7 @@ INDEX_HTML = """<!doctype html>
             compare visual similarity with state-grounded checks, and expose the cases a metric
             treats as harmless.</p>
           <div class="hero-actions">
-            <button class="liquid-button" id="run-smoke" type="button">
+            <button class="liquid-button ax-glass-action" id="run-smoke" type="button">
               <span class="link-label">Run local smoke check</span><span class="link-arrow" aria-hidden="true">↗</span>
             </button>
             <label class="smoke-control" for="smoke-cases"><span>Cases</span>
@@ -320,6 +322,116 @@ body{min-width:0}.brand-link{min-height:44px;align-items:center;flex:0 0 auto}.n
 @media(max-width:760px){.site-header nav{display:none}.view-menu{display:block}.hero h1{font-size:clamp(2.7rem,12vw,4.7rem)}.metric-grid,.seed-grid{grid-template-columns:1fr}.metric-grid article{border-right:0;border-bottom:1px solid rgb(71 105 148 / 18%)}.metric-grid article:last-child{border-bottom:0}.response-heading{align-items:flex-start;flex-direction:column}.response-points{grid-template-columns:1fr}.matrix-wrap{overflow-x:auto}}
 @media(max-width:360px){.site-header{gap:16px}.view-menu summary{min-width:44px;padding-inline:6px}.view-menu summary span{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.liquid-button,.liquid-button::before,.nav-button,.view-menu summary{transition:none}}
+
+.liquid-button.ax-glass-action{overflow:visible;border-radius:var(--ax-glass-corner,16px)}
+.liquid-button.ax-glass-action::before{width:auto;transform:none}
+
+/* BEGIN AlvenX cubic surface contours */
+:is(.ax-product-header, .ax-cubic-surface, #alvenx-header,
+    .ax-cubic-fields :is(select, textarea, input:not([type=range], [type=file], [type=checkbox], [type=radio]))) {
+  --ax-cubic-r: var(--ax-corner-size, 26px);
+  --ax-cubic-unit-a: .18;
+  --ax-cubic-unit-b: .28;
+  --ax-cubic-unit-c: .54;
+  --ax-cubic-unit-d: .64;
+  --ax-cubic-unit-e: .82;
+  --ax-cubic-a: calc(var(--ax-cubic-unit-a) * var(--ax-cubic-r));
+  --ax-cubic-b: calc(var(--ax-cubic-unit-b) * var(--ax-cubic-r));
+  --ax-cubic-c: calc(var(--ax-cubic-unit-c) * var(--ax-cubic-r));
+  --ax-cubic-d: calc(var(--ax-cubic-unit-d) * var(--ax-cubic-r));
+  --ax-cubic-e: calc(var(--ax-cubic-unit-e) * var(--ax-cubic-r));
+  --ax-surface-curve:
+    hline to calc(100% - var(--ax-cubic-r)),
+    curve by var(--ax-cubic-e) var(--ax-cubic-a) with var(--ax-cubic-b) 0 / var(--ax-cubic-d) 0,
+    curve by var(--ax-cubic-a) var(--ax-cubic-e) with var(--ax-cubic-a) var(--ax-cubic-a) / var(--ax-cubic-a) var(--ax-cubic-c),
+    vline to calc(100% - var(--ax-cubic-r)),
+    curve by calc(-1 * var(--ax-cubic-a)) var(--ax-cubic-e) with 0 var(--ax-cubic-b) / 0 var(--ax-cubic-d),
+    curve by calc(-1 * var(--ax-cubic-e)) var(--ax-cubic-a) with calc(-1 * var(--ax-cubic-a)) var(--ax-cubic-a) / calc(-1 * var(--ax-cubic-c)) var(--ax-cubic-a),
+    hline to var(--ax-cubic-r),
+    curve by calc(-1 * var(--ax-cubic-e)) calc(-1 * var(--ax-cubic-a)) with calc(-1 * var(--ax-cubic-b)) 0 / calc(-1 * var(--ax-cubic-d)) 0,
+    curve by calc(-1 * var(--ax-cubic-a)) calc(-1 * var(--ax-cubic-e)) with calc(-1 * var(--ax-cubic-a)) calc(-1 * var(--ax-cubic-a)) / calc(-1 * var(--ax-cubic-a)) calc(-1 * var(--ax-cubic-c)),
+    vline to var(--ax-cubic-r),
+    curve by var(--ax-cubic-a) calc(-1 * var(--ax-cubic-e)) with 0 calc(-1 * var(--ax-cubic-b)) / 0 calc(-1 * var(--ax-cubic-d)),
+    curve by var(--ax-cubic-e) calc(-1 * var(--ax-cubic-a)) with var(--ax-cubic-a) calc(-1 * var(--ax-cubic-a)) / var(--ax-cubic-c) calc(-1 * var(--ax-cubic-a)),
+    close;
+  --ax-surface-cubic: shape(from var(--ax-cubic-r) 0, var(--ax-surface-curve));
+}
+
+:is(.ax-product-header, #alvenx-header) {
+  --ax-cubic-r: 30.4px;
+  --ax-cubic-unit-a: .24;
+  --ax-cubic-unit-b: .04;
+  --ax-cubic-unit-c: .72;
+  --ax-cubic-unit-d: .52;
+  --ax-cubic-unit-e: .76;
+}
+
+@supports (clip-path: shape(evenodd from 0 0, hline to 100%, close)) and
+    ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (forced-colors: none) {
+    :is(.ax-product-header, #alvenx-header) {
+      border-color: transparent;
+      background-color: transparent;
+      box-shadow: 0 24px 72px rgb(71 105 148 / 12%);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    :is(.ax-product-header, #alvenx-header)::before,
+    :is(.ax-product-header, #alvenx-header)::after {
+      position: absolute;
+      z-index: -1;
+      inset: -1px;
+      pointer-events: none;
+      content: "";
+    }
+
+    :is(.ax-product-header, #alvenx-header)::before {
+      background-color: var(--ax-product-header-fill, rgb(255 255 255 / 26%));
+      box-shadow: inset 0 1.75px 2.5px rgb(255 255 255 / 14%),
+        inset 0 -1.5px 3px rgb(79 70 229 / 7.5%);
+      -webkit-backdrop-filter: blur(18px) saturate(148%);
+      backdrop-filter: blur(18px) saturate(148%);
+      clip-path: var(--ax-surface-cubic);
+    }
+
+    :is(.ax-product-header, #alvenx-header)::after {
+      /* The inner copy has the same profile, inset one CSS pixel along the straight sides. */
+      --ax-rim-r: calc(var(--ax-cubic-r) - 1px);
+      --ax-rim-a: calc(var(--ax-cubic-unit-a) * var(--ax-rim-r));
+      --ax-rim-b: calc(var(--ax-cubic-unit-b) * var(--ax-rim-r));
+      --ax-rim-c: calc(var(--ax-cubic-unit-c) * var(--ax-rim-r));
+      --ax-rim-d: calc(var(--ax-cubic-unit-d) * var(--ax-rim-r));
+      --ax-rim-e: calc(var(--ax-cubic-unit-e) * var(--ax-rim-r));
+      background: linear-gradient(
+        rgb(255 255 255 / 62.5%), transparent 26%,
+        transparent 74%, rgb(79 70 229 / 18%)
+      ), rgb(255 255 255 / 68%);
+      clip-path: shape(evenodd from var(--ax-cubic-r) 0, var(--ax-surface-curve),
+        move to var(--ax-cubic-r) 1px,
+        hline to calc(100% - var(--ax-cubic-r)),
+        curve by var(--ax-rim-e) var(--ax-rim-a) with var(--ax-rim-b) 0 / var(--ax-rim-d) 0,
+        curve by var(--ax-rim-a) var(--ax-rim-e) with var(--ax-rim-a) var(--ax-rim-a) / var(--ax-rim-a) var(--ax-rim-c),
+        vline to calc(100% - var(--ax-cubic-r)),
+        curve by calc(-1 * var(--ax-rim-a)) var(--ax-rim-e) with 0 var(--ax-rim-b) / 0 var(--ax-rim-d),
+        curve by calc(-1 * var(--ax-rim-e)) var(--ax-rim-a) with calc(-1 * var(--ax-rim-a)) var(--ax-rim-a) / calc(-1 * var(--ax-rim-c)) var(--ax-rim-a),
+        hline to var(--ax-cubic-r),
+        curve by calc(-1 * var(--ax-rim-e)) calc(-1 * var(--ax-rim-a)) with calc(-1 * var(--ax-rim-b)) 0 / calc(-1 * var(--ax-rim-d)) 0,
+        curve by calc(-1 * var(--ax-rim-a)) calc(-1 * var(--ax-rim-e)) with calc(-1 * var(--ax-rim-a)) calc(-1 * var(--ax-rim-a)) / calc(-1 * var(--ax-rim-a)) calc(-1 * var(--ax-rim-c)),
+        vline to var(--ax-cubic-r),
+        curve by var(--ax-rim-a) calc(-1 * var(--ax-rim-e)) with 0 calc(-1 * var(--ax-rim-b)) / 0 calc(-1 * var(--ax-rim-d)),
+        curve by var(--ax-rim-e) calc(-1 * var(--ax-rim-a)) with var(--ax-rim-a) calc(-1 * var(--ax-rim-a)) / var(--ax-rim-c) calc(-1 * var(--ax-rim-a)),
+        close
+      );
+    }
+  }
+
+  @media (forced-colors: none) and (prefers-contrast: more) {
+    :is(.ax-product-header, #alvenx-header)::before { background-color: rgb(248 251 255 / 78%); }
+    :is(.ax-product-header, #alvenx-header)::after { background: rgb(15 23 42 / 42%); }
+  }
+}
+/* END AlvenX cubic surface contours */
 """
 
 
@@ -374,6 +486,9 @@ class _StudioHandler(BaseHTTPRequestHandler):
             "/assets/wordmark.svg": ("assets/brand/alvenx-wordmark.svg", "image/svg+xml"),
             "/assets/monogram.svg": ("assets/brand/alvenx-monogram.svg", "image/svg+xml"),
             "/assets/font.woff2": ("assets/fonts/InstrumentSans-wdth-wght.woff2", "font/woff2"),
+            "/assets/alvenx-glass-controls.css": (
+                "assets/alvenx-glass-controls.css", "text/css; charset=utf-8"
+            ),
         }
         if self.path in assets:
             relative, content_type = assets[self.path]

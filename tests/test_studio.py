@@ -190,7 +190,16 @@ class StudioTests(unittest.TestCase):
         try:
             with urlopen(f"{base}/", timeout=3) as response:  # noqa: S310 - loopback test
                 self.assertEqual(response.status, 200)
-                self.assertIn(b"Calibrate a metric", response.read())
+                page = response.read()
+                self.assertIn(b"Calibrate a metric", page)
+                self.assertIn(b'href="/assets/alvenx-glass-controls.css"', page)
+            with urlopen(f"{base}/assets/alvenx-glass-controls.css", timeout=3) as response:  # noqa: S310
+                self.assertEqual(response.headers.get_content_type(), "text/css")
+                stylesheet = (
+                    Path(__file__).resolve().parents[1]
+                    / "src/physgauge/assets/alvenx-glass-controls.css"
+                )
+                self.assertEqual(response.read(), stylesheet.read_bytes())
             with urlopen(f"{base}/api/evidence", timeout=3) as response:  # noqa: S310
                 payload = json.load(response)
                 self.assertEqual(payload["calibration"]["caseCount"], 24)
