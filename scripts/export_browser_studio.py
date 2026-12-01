@@ -107,7 +107,7 @@ def mount_shared_header(html: str) -> str:
         ),
         (
             '<div class="view-menu__panel ax-glass-menu" aria-label="Evidence views">',
-            '<div class="view-menu__panel ax-glass-menu" data-ax-header-tray aria-label="Evidence views">'
+            '<div class="view-menu__panel ax-glass-menu" data-ax-header-tray data-ax-header-compact aria-label="Evidence views">'
             '\n          <span class="view-menu__face ax-glass-menu" aria-hidden="true"></span>',
         ),
         (

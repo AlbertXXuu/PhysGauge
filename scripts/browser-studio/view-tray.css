@@ -46,13 +46,19 @@
     outline-color: var(--ax-blue);
   }
 
-  .ax-glass-system [data-ax-header-optics] .view-menu__panel [data-ax-header-compact] > .ax-glass-nav-label::before {
-    background-color: rgb(234 241 255 / 70%);
-    background-image: linear-gradient(var(--ax-glass-light-angle, 146.31deg),
-      rgb(255 255 255 / 60%), transparent 57%, rgb(79 70 229 / 8%));
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel[data-ax-header-compact] .ax-glass-nav-item {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
   }
 
-  .ax-glass-system [data-ax-header-optics] .view-menu__panel [data-ax-header-compact] > .ax-glass-nav-label::after {
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel[data-ax-header-compact] .ax-glass-nav-item > .ax-glass-nav-label::before {
+    background-color: rgb(234 241 255 / 70%);
+    background-image: var(--ax-glass-face-image, linear-gradient(var(--ax-glass-light-angle, 146.31deg),
+      rgb(255 255 255 / 60%), transparent 57%, rgb(79 70 229 / 8%)));
+  }
+
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel[data-ax-header-compact] .ax-glass-nav-item > .ax-glass-nav-label::after {
     content: none;
   }
 }
