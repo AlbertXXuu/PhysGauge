@@ -107,7 +107,8 @@ def mount_shared_header(html: str) -> str:
         ),
         (
             '<div class="view-menu__panel ax-glass-menu" aria-label="Evidence views">',
-            '<div class="view-menu__panel ax-glass-menu" data-ax-header-tray aria-label="Evidence views">',
+            '<div class="view-menu__panel ax-glass-menu" data-ax-header-tray aria-label="Evidence views">'
+            '\n          <span class="view-menu__face ax-glass-menu" aria-hidden="true"></span>',
         ),
         (
             '<button class="ax-glass-nav-item" type="button" data-view="calibration" aria-current="true">',
@@ -150,6 +151,7 @@ def export_studio(
     css = STUDIO_CSS.replace('url("/assets/', 'url("./assets/')
     if glass_module:
         html = mount_shared_header(html)
+        css += (BROWSER_ASSETS / "view-tray.css").read_text(encoding="utf-8")
         css = replace_once(css, '.view-menu summary span{display:none}',
                            '.view-menu summary > [aria-hidden="true"]{display:none}')
         html = replace_once(
