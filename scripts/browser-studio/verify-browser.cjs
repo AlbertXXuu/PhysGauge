@@ -75,6 +75,16 @@ async function run(page, fixture) {
     await attach(desktop);
     assert.ok(!report.resources.some(item=>item.file.includes('/runtime/')),'Python runtime must load on demand');
     await desktop.screenshot({path:path.join(output,'physgauge-desktop-entry.png')});
+    const sharedHeader=await desktop.locator('[data-ax-header-optics]').count()>0;
+    if (sharedHeader) {
+      const tab=desktop.getByRole('tab',{name:'Calibration',exact:true});
+      await tab.hover();
+      await desktop.waitForFunction(()=>document.querySelector('[data-ax-header-ink="linear"]')!==null);
+      assert.equal(await tab.getAttribute('aria-selected'),'true');
+      await desktop.screenshot({path:path.join(output,'physgauge-desktop-header-hover.png')});
+      await desktop.mouse.move(6,165);
+      await desktop.waitForFunction(()=>document.querySelector('[data-ax-header-ink="linear"]')===null);
+    }
     for (const fixture of fixtures.slice(0, 2)) report.cases.push(await run(desktop,fixture));
     await desktop.locator('#calibration-view').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
     await desktop.screenshot({path:path.join(output,'physgauge-desktop-fresh-physics.png')});
@@ -88,6 +98,16 @@ async function run(page, fixture) {
     const narrow=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
     await attach(narrow);
     await narrow.screenshot({path:path.join(output,'physgauge-narrow-entry.png')});
+    if (sharedHeader) {
+      const summary=narrow.locator('.view-menu summary');
+      await summary.click();
+      assert.equal(await narrow.locator('.view-menu').evaluate(el=>el.open),true);
+      assert.equal(await narrow.getByRole('button',{name:'Learned-model study',exact:true}).count(),1);
+      await narrow.screenshot({path:path.join(output,'physgauge-narrow-menu.png')});
+      await narrow.keyboard.press('Escape');
+      assert.equal(await narrow.locator('.view-menu').evaluate(el=>el.open),false);
+      report.sharedHeader={responsiveMenu:true,hoverLinear:true,labelsNative:true};
+    }
     report.cases.push(await run(narrow,fixtures[2]));
     await narrow.locator('#calibration-view').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
     await narrow.screenshot({path:path.join(output,'physgauge-narrow-fresh-physics.png')});

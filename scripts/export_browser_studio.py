@@ -86,6 +86,45 @@ def host_asset(value: str) -> str:
     return escape(value, quote=True)
 
 
+def mount_shared_header(html: str) -> str:
+    replacements = (
+        (
+            '<header class="site-header liquid-surface ax-product-header ax-glass-chrome">',
+            '<header class="site-header liquid-surface ax-product-header ax-glass-chrome" data-ax-header-optics>',
+        ),
+        (
+            'data-view="calibration">Calibration</button>',
+            'data-view="calibration"><span class="ax-glass-nav-label">Calibration</span></button>',
+        ),
+        (
+            'data-view="learned">Learned-model study</button>',
+            'data-view="learned"><span class="ax-glass-nav-label">Learned-model study</span></button>',
+        ),
+        (
+            '<summary class="ax-glass-nav-item" aria-label="Choose evidence view">Views',
+            '<summary class="ax-glass-nav-item" data-ax-header-compact aria-label="Choose evidence view">'
+            '<span class="ax-glass-nav-label">Views</span>',
+        ),
+        (
+            '<div class="view-menu__panel ax-glass-menu" aria-label="Evidence views">',
+            '<div class="view-menu__panel ax-glass-menu" data-ax-header-tray aria-label="Evidence views">',
+        ),
+        (
+            '<button class="ax-glass-nav-item" type="button" data-view="calibration" aria-current="true">',
+            '<button class="ax-glass-nav-item" type="button" data-ax-header-compact '
+            'data-view="calibration" aria-current="true">',
+        ),
+        (
+            '<button class="ax-glass-nav-item" type="button" data-view="learned" aria-current="false">',
+            '<button class="ax-glass-nav-item" type="button" data-ax-header-compact '
+            'data-view="learned" aria-current="false">',
+        ),
+    )
+    for before, after in replacements:
+        html = replace_once(html, before, after)
+    return html
+
+
 def export_studio(
     output: Path,
     *,
@@ -108,7 +147,11 @@ def export_studio(
     if glass_stylesheet:
         html = replace_once(html, 'href="./assets/alvenx-glass-controls.css"',
                             f'href="{host_asset(glass_stylesheet)}"')
+    css = STUDIO_CSS.replace('url("/assets/', 'url("./assets/')
     if glass_module:
+        html = mount_shared_header(html)
+        css = replace_once(css, '.view-menu summary span{display:none}',
+                           '.view-menu summary > [aria-hidden="true"]{display:none}')
         html = replace_once(
             html, '<script src="./studio.js" defer></script>',
             '<script src="./studio.js" defer></script>\n'
@@ -122,7 +165,7 @@ def export_studio(
         runtime = list(pool.map(lambda name: runtime_asset(name, runtime_cache), RUNTIME_PINS))
 
     write(output, "index.html", html)
-    write(output, "studio.css", STUDIO_CSS.replace('url("/assets/', 'url("./assets/'))
+    write(output, "studio.css", css)
     write(output, "studio.js", javascript)
     write(output, "evidence.json", (SOURCE / "assets/evidence/studio-v1.json").read_bytes())
     for name in ("studio-runtime.js", "smoke-worker.mjs"):
