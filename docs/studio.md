@@ -45,3 +45,26 @@ playwright-cli open http://127.0.0.1:7871/
 playwright-cli run-code --filename scripts/check_home_navigation.js
 playwright-cli close
 ```
+
+## Website export
+
+The static website uses the same Studio layout and controlled calibration. **Run smoke
+calibration** invokes the original Python `run_smoke_calibration` inside a browser worker.
+It evaluates the selected number of seeded cases and updates the result from the new run.
+The learned-model study remains the committed research record.
+
+After installing the project in editable mode, build the website directory from the repository:
+
+```bash
+python scripts/export_browser_studio.py --output dist/demos/physgauge/run
+```
+
+The exporter verifies pinned Pyodide, NumPy and Pillow files, then writes all static assets
+for same-origin serving. The runtime is loaded on the first run request. A build can use
+`--runtime-cache` to read those exact pinned files from disk. The host can pass
+`--glass-stylesheet /ui/example.css --glass-module /ui/example.mjs` when its pages already
+load the shared AlvenX optical interface. The stylesheet argument uses the host copy directly.
+
+Serve the directory with its trailing slash, JavaScript module MIME type and
+`application/wasm` for the WebAssembly asset. If the host sends a Content Security Policy,
+allow the same-origin worker and `'wasm-unsafe-eval'` on this route.
