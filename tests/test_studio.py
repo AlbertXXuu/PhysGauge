@@ -131,8 +131,8 @@ class StudioTests(unittest.TestCase):
         self.assertIn("width:calc(min(100%,1480px)", STUDIO_CSS)
         self.assertIn("0 24px 72px rgb(71 105 148 / 12%)", STUDIO_CSS)
         self.assertIn('id="response-plot"', INDEX_HTML)
-        self.assertIn("Severity → metric response", INDEX_HTML)
-        self.assertIn("renderResponse(d.severityResponse)", STUDIO_JS)
+        self.assertIn("Metric response by severity", INDEX_HTML)
+        self.assertRegex(STUDIO_JS, r"renderResponse\(\w+\.severityResponse\)")
         self.assertIn("divided by its own observed maximum", STUDIO_JS)
         self.assertIn(".response-line.s3", STUDIO_CSS)
         for fragment in (
@@ -169,7 +169,8 @@ class StudioTests(unittest.TestCase):
         self.assertIn(".text-button{display:inline-flex;min-height:44px", STUDIO_CSS)
         self.assertEqual(INDEX_HTML.count('class="link-label"'), 2)
         self.assertEqual(
-            INDEX_HTML.count('class="link-arrow" aria-hidden="true"'), 2
+            INDEX_HTML.count('class="link-arrow" aria-hidden="true"'),
+            INDEX_HTML.count('class="link-arrow"'),
         )
         self.assertIn(".liquid-button,.text-button{text-decoration:none}", STUDIO_CSS)
         self.assertIn(
@@ -190,7 +191,16 @@ class StudioTests(unittest.TestCase):
         try:
             with urlopen(f"{base}/", timeout=3) as response:  # noqa: S310 - loopback test
                 self.assertEqual(response.status, 200)
-                self.assertIn(b"Calibrate a metric", response.read())
+                page = response.read()
+                self.assertIn(b"Calibrate a metric", page)
+                self.assertIn(b'href="/assets/alvenx-glass-controls.css"', page)
+            with urlopen(f"{base}/assets/alvenx-glass-controls.css", timeout=3) as response:  # noqa: S310
+                self.assertEqual(response.headers.get_content_type(), "text/css")
+                stylesheet = (
+                    Path(__file__).resolve().parents[1]
+                    / "src/physgauge/assets/alvenx-glass-controls.css"
+                )
+                self.assertEqual(response.read(), stylesheet.read_bytes())
             with urlopen(f"{base}/api/evidence", timeout=3) as response:  # noqa: S310
                 payload = json.load(response)
                 self.assertEqual(payload["calibration"]["caseCount"], 24)

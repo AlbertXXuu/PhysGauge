@@ -1,0 +1,41 @@
+
+.studio-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 20px;
+}
+
+.studio-options select,
+.studio-options a {
+  min-height: 44px;
+}
+
+.studio-options a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+html[lang="zh-CN"] :is(body, button, select, input, summary, .eyebrow) {
+  font-family: "Instrument Sans", "MiSans", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+}
+
+.page-frame {
+  padding-block-start: calc(clamp(18px, 3vw, 44px) + env(safe-area-inset-top, 0px));
+  padding-block-end: calc(30px + env(safe-area-inset-bottom, 0px));
+  padding-inline: max(clamp(18px, 5vw, 74px), env(safe-area-inset-left, 0px)) max(clamp(18px, 5vw, 74px), env(safe-area-inset-right, 0px));
+}
+
+.view-panel { scroll-margin-top: calc(112px + env(safe-area-inset-top, 0px)); }
+
+.view-menu__panel {
+  max-block-size: calc(100svh - 98px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+}
+
+@media (any-pointer: coarse) {
+  .smoke-control :is(input, select) { font-size: 16px; }
+}
