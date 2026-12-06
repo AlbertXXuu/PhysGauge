@@ -102,12 +102,12 @@ def mount_shared_header(html: str) -> str:
         ),
         (
             '<summary class="ax-glass-nav-item" aria-label="Choose evidence view">Views',
-            '<summary class="ax-glass-nav-item" data-ax-header-compact aria-label="Choose evidence view">'
+            '<summary class="ax-glass-nav-item" data-ax-header-disclosure data-ax-header-compact aria-label="Choose evidence view">'
             '<span class="ax-glass-nav-label">Views</span>',
         ),
         (
-            '<div class="view-menu__panel ax-glass-menu" aria-label="Evidence views">',
-            '<div class="view-menu__panel ax-glass-menu" data-ax-header-tray data-ax-header-compact aria-label="Evidence views">'
+            '<div class="view-menu__panel ax-glass-menu" aria-label="Evidence views" data-zh-label="证据视图">',
+            '<div class="view-menu__panel ax-glass-menu" data-ax-header-tray data-ax-header-compact aria-label="Evidence views" data-zh-label="证据视图">'
             '\n          <span class="view-menu__face ax-glass-menu" aria-hidden="true"></span>',
         ),
         (
@@ -121,8 +121,8 @@ def mount_shared_header(html: str) -> str:
             'data-view="learned" aria-current="false">',
         ),
         (
-            '<button class="text-button" type="button" data-view="learned"><span class="link-label">Open learned-model study</span><span class="link-arrow" aria-hidden="true">↓</span></button>',
-            '<button class="text-button ax-glass-nav-item" type="button" data-view="learned"><span class="ax-glass-nav-label"><span class="link-label">Open learned-model study</span><span class="link-arrow" aria-hidden="true">↓</span></span></button>',
+            '<button class="text-button" type="button" data-view="learned"><span class="link-label" data-zh="查看学习动力学记录">Open learned-model study</span></button>',
+            '<button class="text-button ax-glass-nav-item" type="button" data-view="learned"><span class="ax-glass-nav-label"><span class="link-label" data-zh="查看学习动力学记录">Open learned-model study</span></span></button>',
         ),
         (
             '<summary>Technical protocol identifier</summary>',
@@ -142,22 +142,57 @@ def export_studio(
     glass_module: str | None = None,
 ) -> None:
     html = INDEX_HTML.replace('="/assets/', '="./assets/')
+    html = replace_once(html, "<title>PhysGauge · AlvenX</title>",
+                        "<title>Collision metric calibration · PhysGauge</title>")
+    html = replace_once(
+        html,
+        '      <span class="local-badge"><i aria-hidden="true"></i>Studio v1.1.2 · Calibration evidence v1.0.0</span>\n',
+        "",
+    )
     html = replace_once(html, 'href="/studio.css"', 'href="./studio.css"')
     html = replace_once(
         html,
         '  <script src="/studio.js" defer></script>',
         '  <script src="./studio-runtime.js" defer></script>\n'
+        '  <script src="./studio-locale.js" defer></script>\n'
         '  <script src="./studio.js" defer></script>',
     )
-    html = replace_once(html, "Run local smoke check", "Run smoke calibration")
-    html = replace_once(html, "in-memory result", "Runs in this browser")
-    html = replace_once(html, "FROZEN MEASUREMENTS", "CALIBRATION MEASUREMENTS")
-    html = replace_once(html, "FROZEN V1 CALIBRATION", "PHYSICAL CALIBRATION")
+    html = replace_once(
+        html,
+        "<h1>Calibrate a metric<br><em>against known violations.</em></h1>",
+        '<h1 data-zh="碰撞指标校准">Collision metric calibration</h1>',
+    )
+    html = replace_once(
+        html,
+        '<p class="lede">Inject known violations into an analytically verified collision world,\n'
+        '            compare visual similarity with state-grounded checks, and expose the cases a metric\n'
+        '            treats as harmless.</p>',
+        '<p class="lede" data-zh="在浏览器中实跑双圆盘碰撞，比较视觉指标与基于轨迹状态的检查。">'
+        'Run two-disc collisions in your browser and compare visual metrics with state checks.</p>',
+    )
+    controls = (
+        '<div class="studio-options">'
+        '<label class="smoke-control" for="studio-language"><span data-zh="语言">Language</span>'
+        '<select id="studio-language"><option value="en" lang="en">English</option>'
+        '<option value="zh-CN" lang="zh-CN">简体中文</option></select></label>'
+    )
+    if glass_module:
+        controls += ('<a class="text-button" href="/demos/physgauge/" data-zh="返回归档证据">'
+                     'Recorded evidence</a>')
+    html = replace_once(html, "<!-- Browser controls -->", controls + "</div>")
+    html = replace_once(
+        html,
+        '<span class="link-label">Run local smoke check</span>',
+        '<span class="link-label" data-zh="运行碰撞校准">Run collision calibration</span>',
+    )
     if glass_stylesheet:
         html = replace_once(html, 'href="./assets/alvenx-glass-controls.css"',
                             f'href="{host_asset(glass_stylesheet)}"')
     css = STUDIO_CSS.replace('url("/assets/', 'url("./assets/')
+    css += (BROWSER_ASSETS / "studio-locale.css").read_text(encoding="utf-8")
     if glass_module:
+        html = replace_once(html, "</head>",
+                            '  <link rel="stylesheet" href="/demos/shared/fonts.css">\n</head>')
         html = mount_shared_header(html)
         css += (BROWSER_ASSETS / "view-tray.css").read_text(encoding="utf-8")
         css = replace_once(css, '.view-menu summary span{display:none}',
@@ -168,7 +203,9 @@ def export_studio(
             f'  <script type="module" src="{host_asset(glass_module)}"></script>',
         )
     javascript = replace_once(STUDIO_JS, "fetch('/api/evidence')", "fetch('./evidence.json')")
-    javascript = replace_once(javascript, SMOKE_REQUEST, "const data=await window.physGaugeStudioRun(cases,seed);")
+    javascript = replace_once(
+        javascript, SMOKE_REQUEST, "const data=await window.physGaugeStudioRun(cases,seed,onProgress);"
+    )
 
     # Download and validate all runtime files before writing the application.
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -178,7 +215,7 @@ def export_studio(
     write(output, "studio.css", css)
     write(output, "studio.js", javascript)
     write(output, "evidence.json", (SOURCE / "assets/evidence/studio-v1.json").read_bytes())
-    for name in ("studio-runtime.js", "smoke-worker.mjs"):
+    for name in ("studio-runtime.js", "studio-locale.js", "smoke-worker.mjs"):
         write(output, name, (BROWSER_ASSETS / name).read_bytes())
 
     for name, source in {

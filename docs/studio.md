@@ -48,10 +48,17 @@ playwright-cli close
 
 ## Website export
 
-The static website uses the same Studio layout and controlled calibration. **Run smoke
-calibration** invokes the original Python `run_smoke_calibration` inside a browser worker.
-It evaluates the selected number of seeded cases and updates the result from the new run.
-The learned-model study remains the committed research record.
+The website has two PhysGauge routes. `/demos/physgauge/` presents the recorded collision
+calibration and learned dynamics evidence. On `/demos/physgauge/run/`, **Run collision
+calibration** executes the original Python `run_smoke_calibration` in a browser worker with
+the selected **Cases** and **Seed**. The results identify recorded calibration and results
+computed in the current session. Refreshing reloads the recorded calibration. The learned
+dynamics view always reads the committed study.
+
+The exported page opens in English until an explicit language choice. Its **Language**
+selector shares the site's `alvenx-locale` preference and supports direct links with
+`?lang=zh-CN`. Changing language keeps the selected result view and the current in-memory
+calibration.
 
 After installing the project in editable mode, build the website directory from the repository:
 
@@ -60,7 +67,10 @@ python scripts/export_browser_studio.py --output dist/demos/physgauge/run
 ```
 
 The exporter verifies pinned Pyodide, NumPy and Pillow files, then writes all static assets
-for same-origin serving. The runtime is loaded on the first run request. A build can use
+for same-origin serving. The first run reports engine, package and source loading stages and
+allows up to 180 seconds for startup. The 60-second calculation limit starts once the worker
+enters Python. A repeat can reuse the loaded worker. A failed run leaves the previous evidence
+visible and the run button available for retry. A build can use
 `--runtime-cache` to read those exact pinned files from disk. The host can pass
 `--glass-stylesheet /ui/example.css --glass-module /ui/example.mjs` when its pages already
 load the shared AlvenX optical interface. The stylesheet argument uses the host copy directly.
@@ -68,3 +78,8 @@ load the shared AlvenX optical interface. The stylesheet argument uses the host 
 Serve the directory with its trailing slash, JavaScript module MIME type and
 `application/wasm` for the WebAssembly asset. If the host sends a Content Security Policy,
 allow the same-origin worker and `'wasm-unsafe-eval'` on this route.
+
+The AlvenX host also serves `/demos/shared/fonts.css` for the established Chinese font.
+Review the cold run with 2 cases and seed 43, then repeat in the same page to verify the result
+source and worker reuse. The expected successful run contains 20 fresh records. The recorded
+calibration contains 240 records.

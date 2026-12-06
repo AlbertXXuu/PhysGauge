@@ -43,8 +43,8 @@ async function attach(page) {
   await page.evaluate(() => {
     const run=window.physGaugeStudioRun;
     window.__physGaugeActual=[];
-    window.physGaugeStudioRun=async (cases, seed) => {
-      const result=await run(cases,seed);
+    window.physGaugeStudioRun=async (cases, seed, onProgress) => {
+      const result=await run(cases,seed,onProgress);
       window.__physGaugeActual.push(result);
       return result;
     };
@@ -56,11 +56,11 @@ async function run(page, fixture) {
   await page.locator('#smoke-cases').selectOption(String(cases));
   await page.locator('#smoke-seed').fill(String(seed));
   const start=performance.now();
-  await page.getByRole('button',{name:'Run smoke calibration',exact:true}).click();
-  await page.waitForFunction(()=>/^(PASS|Unable to run)/.test(document.querySelector('#run-status').textContent),undefined,{timeout:65000});
+  await page.getByRole('button',{name:'Run collision calibration',exact:true}).click();
+  await page.waitForFunction(()=>/^(PASS|Unable to run)/.test(document.querySelector('#run-status').textContent),undefined,{timeout:245000});
   const status=await page.locator('#run-status').textContent();
   assert.match(status,new RegExp(`PASS · ${cases*10} fresh records · seed ${seed}`));
-  assert.equal(await page.locator('#calibration-source').textContent(),'Fresh local smoke check');
+  assert.equal(await page.locator('#calibration-source').textContent(),'Computed in this session');
   const actual=await page.evaluate(()=>window.__physGaugeActual.at(-1));
   const comparison={checkedValues:0,maxAbsoluteError:0};
   compare(actual,result,comparison);
@@ -77,7 +77,7 @@ async function run(page, fixture) {
     await desktop.screenshot({path:path.join(output,'physgauge-desktop-entry.png')});
     const sharedHeader=await desktop.locator('[data-ax-header-optics]').count()>0;
     if (sharedHeader) {
-      const tab=desktop.getByRole('tab',{name:'Calibration',exact:true});
+      const tab=desktop.getByRole('tab',{name:'Collision calibration',exact:true});
       await tab.hover();
       await desktop.waitForFunction(()=>document.querySelector('[data-ax-header-ink="linear"]')!==null);
       assert.equal(await tab.getAttribute('aria-selected'),'true');
@@ -88,7 +88,7 @@ async function run(page, fixture) {
     for (const fixture of fixtures.slice(0, 2)) report.cases.push(await run(desktop,fixture));
     await desktop.locator('#calibration-view').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
     await desktop.screenshot({path:path.join(output,'physgauge-desktop-fresh-physics.png')});
-    await desktop.getByRole('tab',{name:'Learned-model study'}).click();
+    await desktop.getByRole('tab',{name:'Learned dynamics'}).click();
     assert.equal(await desktop.locator('#learned-tab').getAttribute('aria-selected'),'true');
     await desktop.waitForFunction(()=>getComputedStyle(document.querySelector('#learned-view')).opacity==='1');
     await desktop.locator('#learned-view').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
@@ -102,7 +102,7 @@ async function run(page, fixture) {
       const summary=narrow.locator('.view-menu summary');
       await summary.click();
       assert.equal(await narrow.locator('.view-menu').evaluate(el=>el.open),true);
-      assert.equal(await narrow.getByRole('button',{name:'Learned-model study',exact:true}).count(),1);
+      assert.equal(await narrow.getByRole('button',{name:'Learned dynamics',exact:true}).count(),1);
       await narrow.screenshot({path:path.join(output,'physgauge-narrow-menu.png')});
       await narrow.keyboard.press('Escape');
       assert.equal(await narrow.locator('.view-menu').evaluate(el=>el.open),false);
@@ -120,11 +120,11 @@ async function run(page, fixture) {
     const retry=await browser.newPage({viewport:{width:1366,height:920}});
     await retry.goto(origin,{waitUntil:'networkidle'});
     await retry.route('**/smoke-worker.mjs',route=>route.abort());
-    const action=retry.getByRole('button',{name:'Run smoke calibration',exact:true});
+    const action=retry.getByRole('button',{name:'Run collision calibration',exact:true});
     await action.click();
     await retry.waitForFunction(()=>document.querySelector('#run-status').textContent.startsWith('Unable to run'));
     assert.ok(await action.isEnabled());
-    assert.equal(await retry.locator('#calibration-source').textContent(),'Committed v1 evidence');
+    assert.equal(await retry.locator('#calibration-source').textContent(),'Recorded calibration · v1.0.0');
     await retry.unroute('**/smoke-worker.mjs');
     await action.click();
     await retry.waitForFunction(()=>document.querySelector('#run-status').textContent.startsWith('PASS'));

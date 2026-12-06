@@ -195,10 +195,10 @@ INDEX_HTML = """<!doctype html>
 <body>
   <div class="page-frame">
     <header class="site-header liquid-surface ax-product-header ax-glass-chrome">
-      <button class="brand-link" type="button" data-alvenx-home aria-label="AlvenX — Back to top">
+      <button class="brand-link" type="button" data-alvenx-home aria-label="AlvenX — Back to top" data-zh-label="AlvenX — 返回顶部">
         <img class="ax-product-header__wordmark" src="/assets/wordmark.svg" alt="AlvenX">
       </button>
-      <nav aria-label="Evidence views" role="tablist">
+      <nav aria-label="Evidence views" data-zh-label="证据视图" role="tablist">
         <button class="nav-button active ax-glass-nav-item" id="calibration-tab" type="button" role="tab"
           aria-controls="calibration-view" aria-selected="true" data-view="calibration">Calibration</button>
         <button class="nav-button ax-glass-nav-item" id="learned-tab" type="button" role="tab"
@@ -206,7 +206,7 @@ INDEX_HTML = """<!doctype html>
       </nav>
       <details class="view-menu" data-view-menu>
         <summary class="ax-glass-nav-item" aria-label="Choose evidence view">Views <span aria-hidden="true">⌄</span></summary>
-        <div class="view-menu__panel ax-glass-menu" aria-label="Evidence views">
+        <div class="view-menu__panel ax-glass-menu" aria-label="Evidence views" data-zh-label="证据视图">
           <button class="ax-glass-nav-item" type="button" data-view="calibration" aria-current="true"><span class="ax-glass-nav-label">Calibration</span></button>
           <button class="ax-glass-nav-item" type="button" data-view="learned" aria-current="false"><span class="ax-glass-nav-label">Learned-model study</span></button>
         </div>
@@ -217,92 +217,87 @@ INDEX_HTML = """<!doctype html>
     <main id="top">
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span>PHYSICS EVIDENCE · METRIC CALIBRATION</p>
           <h1>Calibrate a metric<br><em>against known violations.</em></h1>
           <p class="lede">Inject known violations into an analytically verified collision world,
             compare visual similarity with state-grounded checks, and expose the cases a metric
             treats as harmless.</p>
+          <!-- Browser controls -->
           <div class="hero-actions">
             <button class="liquid-button ax-glass-action" id="run-smoke" type="button">
               <span class="link-label">Run local smoke check</span><span class="link-arrow" aria-hidden="true">↗</span>
             </button>
-            <label class="smoke-control" for="smoke-cases"><span>Cases</span>
+            <label class="smoke-control" for="smoke-cases"><span data-zh="案例数">Cases</span>
               <select id="smoke-cases" aria-describedby="run-status">
                 <option value="2">2</option><option value="4" selected>4</option>
                 <option value="8">8</option><option value="12">12</option>
               </select>
             </label>
-            <label class="smoke-control seed-control" for="smoke-seed"><span>Seed</span>
+            <label class="smoke-control seed-control" for="smoke-seed"><span data-zh="种子">Seed</span>
               <input id="smoke-seed" type="number" min="0" max="999999" step="1" value="7"
                 inputmode="numeric" aria-describedby="run-status">
             </label>
-            <button class="text-button" type="button" data-view="learned"><span class="link-label">Open learned-model study</span><span class="link-arrow" aria-hidden="true">↓</span></button>
+            <button class="text-button" type="button" data-view="learned"><span class="link-label" data-zh="查看学习动力学记录">Open learned-model study</span></button>
           </div>
           <p class="run-status" id="run-status" role="status" aria-live="polite">
             4 seeded cases · 40 candidate trajectories · in-memory result
           </p>
         </div>
         <aside class="hero-visual" aria-labelledby="response-title">
-          <div class="visual-label"><span>FROZEN MEASUREMENTS</span><strong id="oracle-status">Oracle validated</strong></div>
+          <div class="visual-label"><strong id="oracle-status">—</strong></div>
           <div class="response-heading">
-            <div><span id="response-family">Inelastic family</span><h2 id="response-title">Severity → metric response</h2></div>
-            <span id="response-scope">4 metrics · 24-case means</span>
+            <div><span id="response-family" data-zh="非弹性碰撞">Inelastic collisions</span><h2 id="response-title" data-zh="指标响应与扰动强度">Metric response by severity</h2></div>
+            <span id="response-scope">—</span>
           </div>
           <div class="response-plot" id="response-plot" aria-live="polite">
-            <p>Loading measured response…</p>
+            <p data-zh="正在加载指标响应…">Loading metric response…</p>
           </div>
-          <p class="visual-explainer" id="response-caption">Four metrics across three measured severity levels. Each curve uses its own observed maximum; lines connect observations only.</p>
+          <p class="visual-explainer" id="response-caption"></p>
         </aside>
       </section>
 
       <section class="view-panel active" id="calibration-view" data-panel="calibration"
         role="tabpanel" aria-labelledby="calibration-tab" tabindex="-1">
         <header class="section-heading">
-          <div><p class="eyebrow">FROZEN V1 CALIBRATION</p><h2>Known errors. Measured sensitivity.</h2></div>
+          <h2 data-zh="碰撞校准结果">Collision calibration results</h2>
           <code id="calibration-protocol">loading protocol…</code>
         </header>
         <div class="metric-grid">
-          <article><strong id="metric-cases">—</strong><span>seeded collision cases</span></article>
-          <article><strong id="metric-candidates">—</strong><span>candidate trajectories</span></article>
-          <article><strong id="metric-records">—</strong><span>measured records</span></article>
-          <article><strong id="metric-oracles">—</strong><span>oracle contracts</span></article>
+          <article><strong id="metric-cases">—</strong><span data-zh="碰撞案例">seeded collision cases</span></article>
+          <article><strong id="metric-candidates">—</strong><span data-zh="候选轨迹">candidate trajectories</span></article>
+          <article><strong id="metric-records">—</strong><span data-zh="测量记录">measured records</span></article>
+          <article><strong id="metric-oracles">—</strong><span data-zh="参考轨迹检查">oracle checks</span></article>
         </div>
         <div class="matrix-wrap">
-          <header><div><p class="eyebrow">SENSITIVITY MATRIX</p><h3>Visual response across injected physical violations.</h3></div><span id="calibration-source">Committed v1 evidence</span></header>
-          <div class="matrix" id="sensitivity-matrix"><p>Loading evidence…</p></div>
+          <header><h3 data-zh="视觉指标的低灵敏度比例">Visual metric sensitivity</h3><span id="calibration-source">—</span></header>
+          <div class="matrix" id="sensitivity-matrix"><p data-zh="正在加载归档证据…">Loading recorded evidence…</p></div>
         </div>
       </section>
 
       <section class="view-panel" id="learned-view" data-panel="learned"
         role="tabpanel" aria-labelledby="learned-tab" tabindex="-1" hidden>
         <header class="section-heading">
-          <div><p class="eyebrow">LEARNED-MODEL STUDY</p><h2>Preregistered inconclusive result.</h2></div>
-          <span class="outcome-pill">Capability classification · too-weak</span>
+          <h2 data-zh="学习动力学研究">Learned dynamics study</h2>
         </header>
         <div class="study-summary">
           <article class="study-callout">
-            <span>RESULT</span><strong id="study-outcome">Inconclusive</strong>
-            <p>All predictors saw collisions in training, and their partial-error rates fell outside
-              the preregistered target band. The outcome remains inconclusive-model, with visual disagreements
-              reported as diagnostics.</p>
+            <strong id="study-outcome">—</strong>
+            <p data-zh="三个预测器的部分误差率均超出预注册目标范围。视觉指标与状态检查的分歧仅作诊断记录。">The three predictors fell outside the preregistered partial-error range. Visual disagreements are reported as diagnostics.</p>
           </article>
           <div class="study-metrics">
-            <article><span>Mean partial-error rate</span><strong id="study-error">—</strong></article>
-            <article><span>Mean collision accuracy</span><strong id="study-collision">—</strong></article>
-            <article><span>Training seeds</span><strong id="study-seeds">—</strong></article>
+            <article><span data-zh="平均部分误差率">Mean partial-error rate</span><strong id="study-error">—</strong></article>
+            <article><span data-zh="平均碰撞准确率">Mean collision accuracy</span><strong id="study-collision">—</strong></article>
+            <article><span data-zh="训练种子">Training seeds</span><strong id="study-seeds">—</strong></article>
           </div>
         </div>
         <div class="seed-grid" id="seed-grid"></div>
         <details class="protocol-details">
           <summary>Technical protocol identifier</summary>
           <code id="learned-protocol">—</code>
-          <p><strong>R2 · research milestone:</strong> R2 means research milestone 2—learned-model
-            validation after the R1 theoretical clarification. It is not the PhysGauge product
-            version and is intentionally secondary in this interface.</p>
+          <p data-zh="R2 是学习动力学研究的预注册阶段。此处展示已归档的结果。"><span>R2 · research milestone:</span> The preregistered learned dynamics study.</p>
         </details>
       </section>
     </main>
-    <footer><img src="/assets/monogram.svg" alt=""><span>PhysGauge · AlvenX open source</span></footer>
+    <footer><img src="/assets/monogram.svg" alt=""><span data-zh="PhysGauge · AlvenX 开源项目">PhysGauge · AlvenX open source</span></footer>
   </div>
 </body>
 </html>
@@ -436,15 +431,161 @@ body{min-width:0}.brand-link{min-height:44px;align-items:center;flex:0 0 auto}.n
 
 
 STUDIO_JS = r"""const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),pct=v=>`${Math.round(v*100)}%`;
+const tr=(en,zh)=>document.documentElement.lang==='zh-CN'?zh:en;
+const metricNames={'MSE':'均方误差','SSIM error':'SSIM 误差','Pixel Fréchet':'像素 Fréchet 距离','Temporal Δ':'时序梯度均方误差'};
+const metricLabel=label=>tr(label,metricNames[label]||label);
+let shownCalibration, shownStudy, freshCalibration=false, evidenceUnavailable=false;
+let statusCopy=()=>tr('Choose cases and a seed to run a calibration.','选择案例数和种子后运行校准。');
+function setStatus(copy){
+  statusCopy=copy;
+  $('#run-status').textContent=copy();
+}
 function backToTop(){if(window.scrollY===0)return;window.scrollTo({top:0,left:window.scrollX,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
-function show(name,{scroll=true,updateHash=true}={}){const target=$(`#${name}-view`);if(!target)return;$$('[data-panel]').forEach(panel=>{const active=panel===target;panel.hidden=!active;panel.classList.toggle('active',active);if(active){panel.classList.add('view-enter');requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.remove('view-enter')));}});$$('[data-view]').forEach(button=>{const active=button.dataset.view===name;if(button.matches('[role="tab"]')){button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));}else{button.setAttribute('aria-current',String(active));}});$('[data-view-menu]').removeAttribute('open');if(updateHash)history.replaceState(null,'',`#${name}-view`);if(scroll)target.scrollIntoView({behavior:'smooth',block:'start'});}
+function show(name,{scroll=true,updateHash=true}={}){const target=$(`#${name}-view`);if(!target)return;$$('[data-panel]').forEach(panel=>{const active=panel===target;panel.hidden=!active;panel.classList.toggle('active',active);if(active){panel.classList.add('view-enter');requestAnimationFrame(()=>requestAnimationFrame(()=>panel.classList.remove('view-enter')));}});$$('[data-view]').forEach(button=>{const active=button.dataset.view===name;if(button.matches('[role="tab"]')){button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));}else{button.setAttribute('aria-current',String(active));}});$('[data-view-menu]').removeAttribute('open');if(updateHash)history.replaceState(null,'',`#${name}-view`);if(scroll)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
 function valueCell(v){const band=Math.max(0,Math.min(10,Math.round(v*10)));return `<div class="matrix-cell value v${band}">${pct(v)}</div>`;}
-function renderResponse(r){const raw=v=>v<.001?v.toExponential(2):v.toFixed(4),ordered=r.series.map(s=>({...s,points:[...s.points].sort((a,b)=>a.severity-b.severity)})),maxSeverity=Math.max(...ordered[0].points.map(p=>p.severity)),series=ordered.map((s,i)=>{const maxValue=Math.max(...s.points.map(p=>p.value)),coords=s.points.map(p=>({x:48+(p.severity/maxSeverity)*270,y:166-(p.value/maxValue)*116,...p})),line=coords.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '),dots=coords.map(p=>`<circle class="response-dot s${i}" cx="${p.x}" cy="${p.y}" r="5"><title>${s.metricLabel} · ${pct(p.severity)} severity · ${raw(p.value)}</title></circle>`).join('');return {markup:`<polyline class="response-line s${i}" points="${line}"></polyline>${dots}`,legend:`<span><strong><i class="s${i}"></i>${s.metricLabel}</strong><small>${s.points.map(p=>`${pct(p.severity)} ${raw(p.value)}`).join(' · ')}</small></span>`};}),ticks=ordered[0].points.map(p=>`<text class="response-tick" x="${48+(p.severity/maxSeverity)*270}" y="190" text-anchor="middle">${pct(p.severity)}</text>`).join('');$('#response-plot').innerHTML=`<svg viewBox="0 0 360 210" role="img" aria-label="Four within-metric normalized response curves at three measured ${r.family} severity levels"><line class="response-grid" x1="48" y1="50" x2="326" y2="50"></line><line class="response-grid" x1="48" y1="108" x2="326" y2="108"></line><line class="response-axis" x1="48" y1="166" x2="326" y2="166"></line><line class="response-axis" x1="48" y1="40" x2="48" y2="166"></line><text class="response-tick" x="39" y="54" text-anchor="end">100%</text><text class="response-tick" x="39" y="112" text-anchor="end">50%</text><text class="response-tick" x="39" y="170" text-anchor="end">0</text>${series.map(s=>s.markup).join('')}${ticks}<text class="response-tick" x="187" y="207" text-anchor="middle">${r.severityLabel}</text></svg><div class="response-points">${series.map(s=>s.legend).join('')}</div>`;$('#response-family').textContent=`${r.family} family`;$('#response-title').textContent='Severity → metric response';$('#response-scope').textContent=`${r.series.length} metrics · ${r.aggregation}`;$('#response-caption').textContent=`${r.aggregation} at ${ordered[0].points.length} measured severity levels. Each metric is divided by its own observed maximum for shape comparison; lines connect observations only.`;}
-function renderCalibration(d){$('#metric-cases').textContent=d.caseCount;$('#metric-candidates').textContent=d.candidateCount;$('#metric-records').textContent=d.recordCount;$('#metric-oracles').textContent=d.oraclesValid&&d.violationsDetected?'100%':'Check';$('#calibration-protocol').textContent=d.protocol;$('#calibration-source').textContent=d.source;renderResponse(d.severityResponse);const headers=['Candidate','Physics caught',...Object.values(d.metricLabels)];let html=headers.map(h=>`<div class="matrix-cell heading">${h}</div>`).join('');for(const row of d.rows){html+=`<div class="matrix-cell name">${row.name}</div>${valueCell(row.physicsDetection)}`;for(const key of Object.keys(d.metricLabels)){html+=valueCell(row.lowSensitivity[key]);}}$('#sensitivity-matrix').innerHTML=html;}
-function renderStudy(d){$('#study-outcome').textContent=d.outcome==='inconclusive-model'?'Inconclusive':'Review result';$('#study-error').textContent=pct(d.partialErrorMean);$('#study-collision').textContent=pct(d.collisionAccuracyMean);$('#study-seeds').textContent=d.seedCount;$('#learned-protocol').textContent=d.protocol;$('#seed-grid').innerHTML=d.seeds.map(s=>`<article class="seed-card"><span>SEED ${s.seed}</span><h3>${s.classification}</h3><div class="seed-facts"><div><span>Partial-error rate</span><strong>${pct(s.partialErrorRate)}</strong></div><div><span>Collision accuracy</span><strong>${pct(s.collisionAccuracy)}</strong></div><div><span>Median position RMSE</span><strong>${s.positionRmse.toFixed(4)}</strong></div></div></article>`).join('');}
-async function load(){const response=await fetch('/api/evidence');if(!response.ok)throw new Error('Evidence unavailable');const data=await response.json();renderCalibration(data.calibration);renderStudy(data.learnedStudy);}
-async function run(){const button=$('#run-smoke'),status=$('#run-status'),cases=Number($('#smoke-cases').value),seed=Number($('#smoke-seed').value);button.disabled=true;status.textContent=`Running ${cases} seeded cases and ${cases*10} candidate trajectories…`;try{const response=await fetch('/api/smoke',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cases,seed})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Smoke check failed');renderCalibration(data);status.textContent=`PASS · ${data.recordCount} fresh records · seed ${seed} · all oracle contracts and injected violations verified`;$('#oracle-status').textContent='Fresh pass';show('calibration');}catch(error){status.textContent=`Unable to run: ${error.message}`;}finally{button.disabled=false;}}
-window.addEventListener('DOMContentLoaded',()=>{const menu=$('[data-view-menu]');$('[data-alvenx-home]').addEventListener('click',backToTop);load().catch(error=>{$('#run-status').textContent=error.message});const initial=location.hash==='#learned-view'?'learned':'calibration';show(initial,{scroll:false,updateHash:false});$$('[data-view]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.view)));menu.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){menu.removeAttribute('open');menu.querySelector('summary').focus();}});document.addEventListener('click',event=>{if(menu.open&&!menu.contains(event.target))menu.removeAttribute('open');});window.addEventListener('hashchange',()=>{if(location.hash==='#learned-view'||location.hash==='#calibration-view')show(location.hash==='#learned-view'?'learned':'calibration',{scroll:true,updateHash:false});});$('#run-smoke').addEventListener('click',run);});
+function renderResponse(r){const raw=v=>v<.001?v.toExponential(2):v.toFixed(4),ordered=r.series.map(s=>({...s,points:[...s.points].sort((a,b)=>a.severity-b.severity)})),maxSeverity=Math.max(...ordered[0].points.map(p=>p.severity)),series=ordered.map((s,i)=>{const maxValue=Math.max(...s.points.map(p=>p.value)),coords=s.points.map(p=>({x:48+(p.severity/maxSeverity)*270,y:166-(p.value/maxValue)*116,...p})),line=coords.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '),dots=coords.map(p=>`<circle class="response-dot s${i}" cx="${p.x}" cy="${p.y}" r="5"><title>${metricLabel(s.metricLabel)} · ${pct(p.severity)} ${tr('severity','扰动强度')} · ${raw(p.value)}</title></circle>`).join('');return {markup:`<polyline class="response-line s${i}" points="${line}"></polyline>${dots}`,legend:`<span><strong><i class="s${i}"></i>${metricLabel(s.metricLabel)}</strong><small>${s.points.map(p=>`${pct(p.severity)} ${raw(p.value)}`).join(' · ')}</small></span>`};}),ticks=ordered[0].points.map(p=>`<text class="response-tick" x="${48+(p.severity/maxSeverity)*270}" y="190" text-anchor="middle">${pct(p.severity)}</text>`).join('');$('#response-plot').innerHTML=`<svg viewBox="0 0 360 210" role="img" aria-label="${tr('Four normalized metric response curves','四条归一化指标响应曲线')}"><line class="response-grid" x1="48" y1="50" x2="326" y2="50"></line><line class="response-grid" x1="48" y1="108" x2="326" y2="108"></line><line class="response-axis" x1="48" y1="166" x2="326" y2="166"></line><line class="response-axis" x1="48" y1="40" x2="48" y2="166"></line><text class="response-tick" x="39" y="54" text-anchor="end">100%</text><text class="response-tick" x="39" y="112" text-anchor="end">50%</text><text class="response-tick" x="39" y="170" text-anchor="end">0</text>${series.map(s=>s.markup).join('')}${ticks}<text class="response-tick" x="187" y="207" text-anchor="middle">${tr(r.severityLabel,'扰动强度')}</text></svg><div class="response-points">${series.map(s=>s.legend).join('')}</div>`;$('#response-family').textContent=tr(r.family+' collisions','非弹性碰撞');
+$('#response-title').textContent=tr('Metric response by severity','指标响应与扰动强度');
+$('#response-scope').textContent=tr(r.series.length+' metrics · '+r.aggregation,r.series.length+' 项指标');
+$('#response-caption').textContent=tr('Each metric is divided by its own observed maximum. Lines connect the measured levels.','各指标按自身观测最大值归一化。折线连接实际测量点。');}
+function renderCalibration(data, fresh=false){
+  if(!data?.severityResponse?.series?.length || !data.metricLabels || !Array.isArray(data.rows))
+    throw new Error('Calibration evidence is incomplete');
+  const valid=data.oraclesValid&&data.violationsDetected;
+  $('#metric-cases').textContent=data.caseCount;
+  $('#metric-candidates').textContent=data.candidateCount;
+  $('#metric-records').textContent=data.recordCount;
+  $('#metric-oracles').textContent=valid?'100%':tr('Check failed','检查未通过');
+  $('#oracle-status').textContent=valid
+    ? fresh ? tr('Fresh checks passed','本次检查通过') : tr('Recorded checks passed','归档检查通过')
+    : tr('Check failed','检查未通过');
+  $('#calibration-protocol').textContent=data.protocol;
+  $('#calibration-source').textContent=fresh
+    ? tr('Computed in this session','本次会话实算')
+    : tr('Recorded calibration · v1.0.0','归档校准 · v1.0.0');
+  renderResponse(data.severityResponse);
+  const headers=[tr('Candidate','候选轨迹'),tr('State check caught','状态检查检出'),...Object.values(data.metricLabels).map(metricLabel)];
+  let html=headers.map(h=>`<div class="matrix-cell heading">${h}</div>`).join('');
+  for(const row of data.rows){
+    html+=`<div class="matrix-cell name" lang="en">${row.name}</div>${valueCell(row.physicsDetection)}`;
+    for(const key of Object.keys(data.metricLabels)) html+=valueCell(row.lowSensitivity[key]);
+  }
+  $('#sensitivity-matrix').innerHTML=html;
+  shownCalibration=data;
+  freshCalibration=fresh;
+}
+
+function renderStudy(data){
+  if(!Array.isArray(data?.seeds)) throw new Error('Learned dynamics evidence is incomplete');
+  $('#study-outcome').textContent=data.outcome==='inconclusive-model'
+    ? tr('Inconclusive','尚无定论') : tr('Review result','查看结果');
+  $('#study-error').textContent=pct(data.partialErrorMean);
+  $('#study-collision').textContent=pct(data.collisionAccuracyMean);
+  $('#study-seeds').textContent=data.seedCount;
+  $('#learned-protocol').textContent=data.protocol;
+  $('#seed-grid').innerHTML=data.seeds.map(seed=>`<article class="seed-card">
+    <h3>${tr('Seed','种子')} ${seed.seed}</h3>
+    <p>${seed.classification==='too-weak' ? tr('Below the capability threshold','未达到能力门槛') : seed.classification}</p>
+    <div class="seed-facts">
+      <div><span>${tr('Partial-error rate','部分误差率')}</span><strong>${pct(seed.partialErrorRate)}</strong></div>
+      <div><span>${tr('Collision accuracy','碰撞准确率')}</span><strong>${pct(seed.collisionAccuracy)}</strong></div>
+      <div><span>${tr('Median position RMSE','位置均方根误差中位数')}</span><strong>${seed.positionRmse.toFixed(4)}</strong></div>
+    </div></article>`).join('');
+  shownStudy=data;
+}
+
+function showUnavailableEvidence(){
+  const missing=tr('Recorded evidence could not load.','无法加载归档证据。');
+  if(!shownCalibration) {
+    for(const id of ['metric-cases','metric-candidates','metric-records','metric-oracles','oracle-status','calibration-source','calibration-protocol'])
+      $(`#${id}`).textContent='—';
+    $('#sensitivity-matrix').textContent=missing;
+    $('#response-plot').textContent=missing;
+  }
+  if(!shownStudy) $('#study-outcome').textContent=missing;
+}
+
+async function load(){
+  const response=await fetch('/api/evidence');
+  if(!response.ok)throw new Error('Evidence unavailable');
+  const data=await response.json();
+  if(!shownCalibration) renderCalibration(data.calibration);
+  renderStudy(data.learnedStudy);
+}
+
+function runtimeCopy(phase,cases){
+  switch(phase){
+    case 'loading-runtime': return tr('Loading the browser engine…','正在加载浏览器运行时…');
+    case 'loading-packages': return tr('Loading numerical and image libraries…','正在加载数值与图像库…');
+    case 'loading-source': return tr('Loading the collision calibration code…','正在加载碰撞校准代码…');
+    default: return tr(`Running ${cases} seeded cases and ${cases*10} candidate trajectories…`,`正在运行 ${cases} 个碰撞案例和 ${cases*10} 条候选轨迹…`);
+  }
+}
+
+const runErrors={
+  'invalid-cases':'案例数必须为 1 到 12 的整数。',
+  'invalid-seed':'种子必须为 0 到 999999 的整数。',
+  busy:'已有校准在运行。',
+  'startup-timeout':'浏览器运行时加载超时。请检查连接后重试。',
+  'calculation-timeout':'校准计算超时。请减少案例数后重试。',
+  'startup-failed':'浏览器运行时启动失败。请重试。',
+  'result-unreadable':'无法读取浏览器返回的结果。',
+  'calculation-failed':'校准计算失败。请减少案例数后重试。',
+  'page-closed':'页面已关闭，校准已停止。',
+};
+
+async function run(){
+  const button=$('#run-smoke'),cases=Number($('#smoke-cases').value),seed=$('#smoke-seed').valueAsNumber;
+  const onProgress=phase=>setStatus(()=>runtimeCopy(phase,cases));
+  button.disabled=true;
+  onProgress('calculating');
+  try{
+    const response=await fetch('/api/smoke',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cases,seed})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Smoke check failed');
+    renderCalibration(data,true);
+    const passed=data.oraclesValid&&data.violationsDetected;
+    setStatus(()=>passed
+      ? tr(`PASS · ${data.recordCount} fresh records · seed ${seed} · all oracle contracts and injected violations verified`,`校准通过 · 实算 ${data.recordCount} 条记录 · 种子 ${seed}`)
+      : tr(`Checks did not pass · ${data.recordCount} fresh records · seed ${seed}`,`检查未通过 · 实算 ${data.recordCount} 条记录 · 种子 ${seed}`));
+    show('calibration');
+  }catch(error){
+    setStatus(()=>tr(`Unable to run: ${error.message}`,`无法运行。${runErrors[error.code]||'请重试。'}`));
+  }finally{
+    button.disabled=false;
+  }
+}
+
+window.addEventListener('physgauge-language',()=>{
+  if(shownCalibration) renderCalibration(shownCalibration,freshCalibration);
+  if(shownStudy) renderStudy(shownStudy);
+  if(evidenceUnavailable) showUnavailableEvidence();
+  setStatus(statusCopy);
+});
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const menu=$('[data-view-menu]');
+  $('[data-alvenx-home]').addEventListener('click',backToTop);
+  setStatus(statusCopy);
+  load().catch(()=>{
+    evidenceUnavailable=true;
+    showUnavailableEvidence();
+  });
+  const initial=location.hash==='#learned-view'?'learned':'calibration';
+  show(initial,{scroll:false,updateHash:false});
+  $$('[data-view]').forEach(button=>button.addEventListener('click',()=>show(button.dataset.view)));
+  menu.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menu.open){
+      menu.removeAttribute('open');
+      menu.querySelector('summary').focus();
+    }
+  });
+  document.addEventListener('click',event=>{
+    if(menu.open&&!menu.contains(event.target)) menu.removeAttribute('open');
+  });
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#learned-view'||location.hash==='#calibration-view')
+      show(location.hash==='#learned-view'?'learned':'calibration',{scroll:true,updateHash:false});
+  });
+  $('#run-smoke').addEventListener('click',run);
+});
 """
 
 

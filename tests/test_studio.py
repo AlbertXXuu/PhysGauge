@@ -131,8 +131,8 @@ class StudioTests(unittest.TestCase):
         self.assertIn("width:calc(min(100%,1480px)", STUDIO_CSS)
         self.assertIn("0 24px 72px rgb(71 105 148 / 12%)", STUDIO_CSS)
         self.assertIn('id="response-plot"', INDEX_HTML)
-        self.assertIn("Severity → metric response", INDEX_HTML)
-        self.assertIn("renderResponse(d.severityResponse)", STUDIO_JS)
+        self.assertIn("Metric response by severity", INDEX_HTML)
+        self.assertRegex(STUDIO_JS, r"renderResponse\(\w+\.severityResponse\)")
         self.assertIn("divided by its own observed maximum", STUDIO_JS)
         self.assertIn(".response-line.s3", STUDIO_CSS)
         for fragment in (
@@ -169,7 +169,8 @@ class StudioTests(unittest.TestCase):
         self.assertIn(".text-button{display:inline-flex;min-height:44px", STUDIO_CSS)
         self.assertEqual(INDEX_HTML.count('class="link-label"'), 2)
         self.assertEqual(
-            INDEX_HTML.count('class="link-arrow" aria-hidden="true"'), 2
+            INDEX_HTML.count('class="link-arrow" aria-hidden="true"'),
+            INDEX_HTML.count('class="link-arrow"'),
         )
         self.assertIn(".liquid-button,.text-button{text-decoration:none}", STUDIO_CSS)
         self.assertIn(
