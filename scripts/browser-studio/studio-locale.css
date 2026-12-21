@@ -1,0 +1,94 @@
+
+.hero {
+  min-height: 0;
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(82px, 6vw, 100px) clamp(28px, 4vw, 50px);
+}
+
+.hero h1 {
+  overflow: visible;
+  font-size: clamp(2rem, calc(1.25rem + 2.65vw), 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+
+html[lang="zh-CN"] .hero h1 { letter-spacing: 0; }
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (forced-colors: none) {
+    .hero h1 {
+      background-image: linear-gradient(100deg, var(--blue) 0%, var(--indigo) 46%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+.hero .lede {
+  margin-block-start: clamp(14px, 2vw, 22px);
+  line-height: 1.62;
+}
+
+.hero .hero-actions {
+  gap: 10px 16px;
+  margin-block-start: 16px;
+}
+
+.hero .run-status { margin-block-start: 12px; }
+
+.hero .response-heading {
+  display: grid;
+  gap: 6px;
+  margin-block: 16px 12px;
+}
+
+.hero .response-heading h2 {
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  line-height: 1.08;
+}
+
+.section-heading h2 { line-height: 1.08; }
+
+.studio-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 14px;
+}
+
+.studio-options select,
+.studio-options a {
+  min-height: 44px;
+}
+
+.studio-options a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+html[lang="zh-CN"] :is(body, button, select, input, summary, .eyebrow) {
+  font-family: "Instrument Sans", "MiSans", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+}
+
+.page-frame {
+  padding-block-start: calc(clamp(18px, 3vw, 44px) + env(safe-area-inset-top, 0px));
+  padding-block-end: calc(30px + env(safe-area-inset-bottom, 0px));
+  padding-inline: max(clamp(18px, 5vw, 74px), env(safe-area-inset-left, 0px)) max(clamp(18px, 5vw, 74px), env(safe-area-inset-right, 0px));
+}
+
+.view-panel { scroll-margin-top: calc(112px + env(safe-area-inset-top, 0px)); }
+
+.view-menu__panel {
+  max-block-size: calc(100svh - 98px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+}
+
+@media (any-pointer: coarse) {
+  .smoke-control :is(input, select) { font-size: 16px; }
+}

@@ -1,0 +1,68 @@
+
+.view-menu__face { display: none; }
+
+.ax-glass-system [data-ax-header-optics] .view-menu__panel .ax-glass-nav-item:focus-visible {
+  outline-width: 2px;
+  outline-offset: -2px;
+}
+
+@media (forced-colors: none) {
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel.ax-glass-menu {
+    --ax-glass-corner: 24px;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: 0 18px 44px rgb(71 105 148 / 13%);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel.ax-glass-menu::before {
+    inset: -1px;
+    background-color: rgb(244 249 255 / 80%);
+    background-image: linear-gradient(var(--ax-glass-light-angle, 146.31deg),
+      rgb(255 255 255 / 90%), rgb(255 255 255 / 40%) 48%, rgb(79 70 229 / 16%));
+  }
+
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel::after,
+  .ax-glass-system .view-menu__face::before,
+  .ax-glass-system .view-menu__face::after {
+    content: none;
+  }
+
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel > .view-menu__face.ax-glass-menu {
+    /* Keep the inner lip one pixel inside the same cubic silhouette. */
+    --ax-glass-corner: 23px;
+    position: absolute;
+    inset: 0;
+    display: block;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: var(--ax-glass-path);
+    background: radial-gradient(ellipse at var(--ax-glass-light-x, 22%) var(--ax-glass-light-y, 8%),
+      rgb(255 255 255 / 26%), transparent 76%), rgb(244 249 255 / 96%);
+  }
+
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel .ax-glass-nav-item:focus-visible {
+    outline-color: var(--ax-blue);
+  }
+
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel[data-ax-header-compact] .ax-glass-nav-item {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel[data-ax-header-compact] .ax-glass-nav-item > .ax-glass-nav-label::before {
+    background-color: rgb(234 241 255 / 70%);
+    background-image: var(--ax-glass-face-image, linear-gradient(var(--ax-glass-light-angle, 146.31deg),
+      rgb(255 255 255 / 60%), transparent 57%, rgb(79 70 229 / 8%)));
+  }
+
+  .ax-glass-system [data-ax-header-optics] .view-menu__panel[data-ax-header-compact] .ax-glass-nav-item > .ax-glass-nav-label::after {
+    content: none;
+  }
+}
+
+/* Keep the compact native disclosure centered in its original panel spacing. */
+.protocol-details:has(> summary.ax-glass-nav-item) { padding-block: 10px; }
+.protocol-details > summary.ax-glass-nav-item { align-content: center; }

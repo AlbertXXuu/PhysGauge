@@ -49,6 +49,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 physgauge = [
+  "assets/alvenx-glass-controls.css",
   "assets/brand/*.svg",
   "assets/evidence/*.json",
   "assets/fonts/*.woff2",
