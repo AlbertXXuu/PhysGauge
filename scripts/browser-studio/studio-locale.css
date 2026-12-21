@@ -1,10 +1,63 @@
 
+.hero {
+  min-height: 0;
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(82px, 6vw, 100px) clamp(28px, 4vw, 50px);
+}
+
+.hero h1 {
+  overflow: visible;
+  font-size: clamp(2rem, calc(1.25rem + 2.65vw), 3.75rem);
+  line-height: 1.02;
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+
+html[lang="zh-CN"] .hero h1 { letter-spacing: 0; }
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (forced-colors: none) {
+    .hero h1 {
+      background-image: linear-gradient(100deg, var(--blue) 0%, var(--indigo) 46%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+.hero .lede {
+  margin-block-start: clamp(14px, 2vw, 22px);
+  line-height: 1.62;
+}
+
+.hero .hero-actions {
+  gap: 10px 16px;
+  margin-block-start: 16px;
+}
+
+.hero .run-status { margin-block-start: 12px; }
+
+.hero .response-heading {
+  display: grid;
+  gap: 6px;
+  margin-block: 16px 12px;
+}
+
+.hero .response-heading h2 {
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  line-height: 1.08;
+}
+
+.section-heading h2 { line-height: 1.08; }
+
 .studio-options {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 20px;
-  margin-top: 20px;
+  gap: 8px 14px;
+  margin-top: 14px;
 }
 
 .studio-options select,
