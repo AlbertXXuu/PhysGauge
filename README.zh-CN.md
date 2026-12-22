@@ -47,7 +47,8 @@ PhysGauge 是一个本地、确定性的视频评测指标压力测试工具。�
 
 ## 快速开始
 
-支持 Python 3.11–3.13。
+支持 Python 3.11–3.13。[v1.1.2 发行页](https://github.com/AlbertXXuu/PhysGauge/releases/tag/v1.1.2)
+提供用于本地 CLI 和回环地址 Studio 的 wheel 与源码包。下方检出的标签也包含验证命令所用的冻结 v1 证据包。
 
 ```powershell
 git clone --branch v1.1.2 --depth 1 https://github.com/AlbertXXuu/PhysGauge.git
@@ -56,15 +57,17 @@ cd PhysGauge
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -e .
-physgauge studio
-
 physgauge doctor
 physgauge run --output runs\my-calibration
 physgauge verify --bundle docs\evidence\v1.0.0
+physgauge studio
 ```
 
 一次运行使用确定性 CPU 碰撞套件，输出完整 JSON、扁平 CSV、Markdown 报告、SVG 灵敏度
 矩阵和 SHA-256 清单。
+
+官网可直接打开[固定证据](https://alvenx.com/demos/physgauge/)和[浏览器实算](https://alvenx.com/demos/physgauge/run/)。
+要在本机生成浏览器界面，请按[固定源码版本](docs/studio.md#website-export)导出。浏览器导出器是在 v1.1.2 标签之后加入的。
 
 ## Python API
 
