@@ -60,9 +60,15 @@ selector shares the site's `alvenx-locale` preference and supports direct links 
 `?lang=zh-CN`. Changing language keeps the selected result view and the current in-memory
 calibration.
 
-After installing the project in editable mode, build the website directory from the repository:
+The v1.1.2 release provides the local CLI and loopback Studio. The website exporter was added
+after that tag. To reproduce the verified browser export, use this fixed source checkout in a
+Python 3.11–3.13 environment:
 
 ```bash
+git clone https://github.com/AlbertXXuu/PhysGauge.git physgauge-browser
+cd physgauge-browser
+git checkout --detach 0cabd8cc3173937c3512895fa30c9366684c4dec
+python -m pip install -e .
 python scripts/export_browser_studio.py --output dist/demos/physgauge/run
 ```
 

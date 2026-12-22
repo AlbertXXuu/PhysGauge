@@ -55,7 +55,9 @@ identifies **research milestone 2**.
 
 ## Quick start
 
-Python 3.11–3.13 is supported.
+Python 3.11–3.13 is supported. The [v1.1.2 release](https://github.com/AlbertXXuu/PhysGauge/releases/tag/v1.1.2)
+provides a wheel and a source distribution for the local CLI and loopback Studio. The tagged checkout
+below also provides the frozen v1 bundle used by the verification command.
 
 ```bash
 git clone --branch v1.1.2 --depth 1 https://github.com/AlbertXXuu/PhysGauge.git
@@ -79,6 +81,11 @@ JSON records, flat CSV metrics, a Markdown report, an SVG sensitivity matrix, an
 committed v1 calibration, the preregistered learned-model outcome, and a four-case local smoke check
 from one liquid glass control. See
 [Studio usage](docs/studio.md).
+
+Open the website's [recorded evidence](https://alvenx.com/demos/physgauge/) or
+[browser calibration](https://alvenx.com/demos/physgauge/run/) directly. To build the browser
+interface locally, use the [fixed source checkout](docs/studio.md#website-export). The v1.1.2
+tag predates the browser exporter.
 
 ## Stable Python API
 
