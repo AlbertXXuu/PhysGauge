@@ -206,7 +206,10 @@ class StudioTests(unittest.TestCase):
                 self.assertEqual(payload["calibration"]["caseCount"], 24)
             with urlopen(f"{base}/assets/monogram.svg", timeout=3) as response:  # noqa: S310
                 self.assertEqual(response.headers["Content-Type"], "image/svg+xml")
-                self.assertTrue(response.read().lstrip().startswith(b"<svg"))
+                self.assertEqual(
+                    hashlib.sha256(response.read()).hexdigest(),
+                    "077a6bb9f5519cfa08aa4b48a783533d9d512b2470f7c897843ad1691a93342a",
+                )
         finally:
             server.shutdown()
             server.server_close()
